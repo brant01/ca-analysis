@@ -1,0 +1,54 @@
+# Environment
+.env
+*.env
+
+# Data - CRITICAL (PHI/PII protection)
+data/
+*.csv
+*.xlsx
+*.parquet
+*.db
+*.txt
+*.nd2
+
+# Python
+__pycache__/
+venv/
+.venv/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Jupyter/Marimo
+.ipynb_checkpoints/
+*.ipynb
+.marimo/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Output files
+figures/
+results/
+*.png
+*.pdf
+*.svg

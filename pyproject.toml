@@ -1,0 +1,29 @@
+[project]
+name = "ca-analysis"
+version = "0.1.0"
+description = "Calcium imaging analysis for cortical cell clusters"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "polars>=1.0.0",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "marimo>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=24.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
