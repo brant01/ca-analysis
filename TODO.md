@@ -1,87 +1,56 @@
 # TODO - Calcium Imaging Analysis
 
-## Phase 0: Infrastructure ✓
-- [x] Update .gitignore to exclude data files
-- [x] Configure pyproject.toml with polars, marimo, scipy
-- [x] Update CLAUDE.md documentation
-- [x] Create TODO.md
-- [ ] Initial commit and push
+## Phase 0: Infrastructure
+- [x] Configure pyproject.toml with polars, scipy, matplotlib, nd2
+- [x] Update .gitignore to exclude data files and generated outputs
+- [x] Create project documentation (CLAUDE.md, README.md)
+- [x] View raw .nd2 recording and confirm ROI positions
+- [x] Identify ROI grouping: Y1,Y2 (left) vs Y3,Y4,Y5 (right)
+- [x] Identify Intensity ROI as background/normalization reference
+- [ ] Commit and push clean project state
 
 ## Phase 1: Data Loading & QC
-- [ ] Create `src/loading.py`
-  - [ ] Function to load CSV files with polars
-  - [ ] Handle different file formats (original TXT vs new CSV)
-  - [ ] Parse time and ROI columns
-  - [ ] Data validation (check for NaN, negative values)
-- [ ] Create `notebooks/01_explore_data.py` (marimo)
-  - [ ] Visualize raw fluorescence traces
-  - [ ] Check for photobleaching trends
-  - [ ] Identify outlier ROIs
-- [ ] Write unit tests for loading functions
+- [x] Create `src/loading.py` with polars-based loading
+- [ ] Handle original TXT format (27 ROIs, UTF-16, semicolon-delimited)
+- [ ] Data validation (check for NaN, negative values, gaps)
+- [ ] Visualize raw fluorescence traces for all ROIs
+- [ ] Check for photobleaching trends
+- [ ] Unit tests for loading functions
 
 ## Phase 2: Preprocessing
 - [ ] Create `src/preprocessing.py`
-  - [ ] Baseline estimation (F₀)
-    - [ ] Method 1: Mean of first N frames
-    - [ ] Method 2: 5th percentile (robust to spikes)
-    - [ ] Method 3: Sliding window minimum
-  - [ ] ΔF/F₀ calculation: (F - F₀) / F₀
+  - [ ] Baseline estimation (F₀) using percentile method
+  - [ ] ΔF/F₀ normalization
+  - [ ] Background subtraction using Intensity ROI
   - [ ] Optional smoothing (Savitzky-Golay filter)
-  - [ ] Photobleaching correction (exponential detrending)
-- [ ] Add preprocessing to notebook
+  - [ ] Photobleaching correction if needed
 - [ ] Unit tests for normalization
 
-## Phase 3: Transient Analysis
+## Phase 3: Transient Detection
 - [ ] Create `src/transient_analysis.py`
   - [ ] Peak detection (scipy.signal.find_peaks)
-    - [ ] Set thresholds (e.g., 3× std above baseline)
-    - [ ] Filter spurious peaks
-  - [ ] Peak characterization
-    - [ ] Amplitude (peak - baseline)
-    - [ ] Rise time (10-90% of peak)
-    - [ ] Decay tau (exponential fit)
-    - [ ] FWHM (full width at half maximum)
-    - [ ] Area under curve (AUC)
+  - [ ] Peak characterization (amplitude, rise time, decay tau, FWHM, AUC)
   - [ ] Export transient parameters to DataFrame
-- [ ] Create `notebooks/02_transient_detection.py`
 - [ ] Unit tests with synthetic calcium traces
 
-## Phase 4: Cluster Comparison
-- [ ] Identify two cell clusters
-  - [ ] K-means clustering on baseline fluorescence
-  - [ ] Manual cluster assignment if known
-- [ ] Statistical comparison
-  - [ ] T-tests / Mann-Whitney U for amplitude, kinetics
-  - [ ] Correlation analysis between ROIs
-  - [ ] PCA/UMAP for dimensionality reduction
-- [ ] Create `notebooks/03_cluster_analysis.py`
+## Phase 4: Cross-Correlation Analysis
+- [ ] Correlate left aggregate (Y1, Y2) with right aggregate (Y3, Y4, Y5)
+  - [ ] Pairwise cross-correlation between all ROI pairs
+  - [ ] Time-lagged cross-correlation to detect propagation delays
+  - [ ] Average correlation within vs between aggregates
+- [ ] Statistical comparison of transient parameters between aggregates
+  - [ ] Amplitude, kinetics, frequency comparisons
+  - [ ] Mann-Whitney U / permutation tests
 
 ## Phase 5: Visualization
 - [ ] Create `src/visualization.py`
-  - [ ] Multi-panel trace plots
-  - [ ] Heatmap of all ROI responses
+  - [ ] Normalized trace overlay (left vs right aggregate)
+  - [ ] Correlation heatmap
+  - [ ] Cross-correlogram
   - [ ] Bar plots with statistics
-  - [ ] Scatter plots (amplitude vs kinetics)
-- [ ] Generate publication-ready figures
-  - [ ] Save as vector graphics (PDF/SVG)
-  - [ ] Consistent styling (seaborn theme)
-- [ ] Create `notebooks/04_figures.py`
+- [ ] Publication-ready figures (PDF/SVG)
 
 ## Phase 6: Testing & Documentation
 - [ ] Achieve >80% test coverage
-- [ ] Add docstrings to all public functions
-- [ ] Create example usage in README
-- [ ] Document assumptions (sampling rate, units, etc.)
-
-## Future Enhancements
-- [ ] Batch processing for multiple experiments
-- [ ] Interactive dashboard (marimo app)
-- [ ] Cross-correlation analysis between ROIs
-- [ ] Frequency analysis (FFT for oscillations)
-- [ ] Machine learning for automated clustering
-
-## Notes
-- Using polars for speed (especially with larger datasets)
-- Marimo notebooks are reactive and git-friendly
-- All data files gitignored for PHI protection
-- Statistical tests should account for multiple comparisons
+- [ ] Docstrings on all public functions
+- [ ] Document analysis assumptions

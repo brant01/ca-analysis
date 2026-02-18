@@ -59,11 +59,23 @@ uv run black src/ && uv run ruff check src/
 4. **Compare clusters** - Statistical analysis between cell groups
 5. **Visualize** - Generate publication-ready figures
 
+## ROI Grouping
+- **LEFT aggregate (blue outline, smaller):** Y1, Y2
+- **RIGHT aggregate (yellow outline, larger):** Y3, Y4, Y5
+- **Intensity:** Non-active area on edge of left aggregate (likely normalization/background reference)
+
 ## Current Status
-- **Active Task:** Setting up project infrastructure
-- **Last Updated:** 2026-02-15
+- **Active Task:** Cross-correlation analysis between aggregates
+- **Last Updated:** 2026-02-17
 
 ## Session Log
+
+### 2026-02-17 - Data Exploration & ROI Grouping
+- Viewed raw .nd2 recording (25GB, 2430 frames, ~120s)
+- Identified two cell aggregates with blue/yellow outlines
+- Confirmed ROI grouping: Y1,Y2 (left) vs Y3,Y4,Y5 (right)
+- Intensity ROI = non-active edge region, likely for normalization
+- All ROIs appear visually correlated during calcium transients
 
 ### 2026-02-15 - Initial Setup
 - Project created with `pm init`

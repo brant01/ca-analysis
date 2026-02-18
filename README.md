@@ -1,6 +1,6 @@
 # Calcium Imaging Analysis
 
-Analysis pipeline for two-photon calcium imaging data from cortical neuron clusters.
+Analysis pipeline for two-photon calcium imaging data from cortical neuron clusters (aggregates).
 
 ## Quick Start
 
@@ -8,50 +8,40 @@ Analysis pipeline for two-photon calcium imaging data from cortical neuron clust
 # Install dependencies
 uv sync
 
-# Launch interactive analysis
-uv run marimo edit notebooks/01_explore_data.py
+# View raw recording (opens matplotlib window)
+uv run python view_recording.py
 
-# Or run analysis script
-uv run python main.py --input data/sgn_cortical_well1.csv
+# Run tests
+uv run pytest
 ```
 
-## Features
+## Experiment
 
-- **Fast data processing** with Polars (10-100× faster than pandas)
-- **Interactive notebooks** with Marimo (reactive, git-friendly)
-- **Signal processing** for calcium transient detection
-- **Statistical comparison** between cell clusters
-- **Publication-ready visualizations**
+Two cortical cell aggregates imaged with calcium indicator (FITC channel):
+- **Left aggregate** (smaller, blue outline): ROIs Y1, Y2
+- **Right aggregate** (larger, yellow outline): ROIs Y3, Y4, Y5
+- **Background reference**: Intensity ROI (non-active edge of left aggregate)
 
-## Data Format
+**Goal:** Correlate calcium activity between the two aggregates.
 
-The pipeline expects CSV/TXT files with:
-- First column: Time in seconds
-- Remaining columns: ROI fluorescence intensities
+## Data
 
-Example:
-```
-Time_(sec),ROI_1,ROI_2,ROI_3,...
-0.000,2070.364,1483.031,1673.256,...
-0.049,2067.523,1477.376,1672.731,...
-```
+- **Source:** NIS-Elements (Nikon) export from `.nd2` recordings
+- **Format:** CSV with Time_(sec), Intensity, Y1-Y5 columns
+- **Sampling:** ~20 Hz, ~120s duration, 2430 frames
+- **Location:** `data/` (gitignored)
 
-## Analysis Steps
+## Pipeline
 
-1. **Load & QC** - Import data, check quality
+1. **Load & QC** - Import traces, validate data quality
 2. **Preprocess** - Baseline correction, ΔF/F₀ normalization
-3. **Detect transients** - Find calcium spikes, measure kinetics
-4. **Compare clusters** - Statistical tests between cell groups
-5. **Visualize** - Generate figures
-
-## Documentation
-
-See [CLAUDE.md](CLAUDE.md) for detailed architecture and [TODO.md](TODO.md) for development roadmap.
+3. **Detect transients** - Peak finding, kinetics measurement
+4. **Cross-correlation** - Compare activity between left and right aggregates
+5. **Visualize** - Publication-ready figures
 
 ## Tech Stack
 
-- Python 3.13+
-- Polars (dataframes)
-- Marimo (notebooks)
-- SciPy (signal processing)
-- Matplotlib/Seaborn (visualization)
+- Python 3.13+ / uv
+- Polars (dataframes), NumPy, SciPy (signal processing)
+- Matplotlib / Seaborn (visualization)
+- nd2 (microscopy file reading)
